@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRIPTO-NOTES: FIREWALL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="sun-glow"></div>
+  <div class="scanlines"></div>
+
+  <!-- =========================================================
+       PANTALLA 1 — LANDING PAGE
+       ========================================================= -->
+  <section id="screen-landing" class="screen active">
+    <div class="landing-frame">
+      <p class="boot-line">&gt;_ INICIANT BIOS · v04.25.2026 · OK</p>
+      <h1 class="neon-title huge">
+        <span class="cyan glitch" data-text="CRIPTO-NOTES:">CRIPTO-NOTES:</span>
+        <span class="magenta glitch" data-text="FIREWALL">FIREWALL</span>
+      </h1>
+      <p class="subtitle">// SISTEMA DE DEFENSA MUSICAL · LECTURA A VISTA //</p>
+      <div class="menu-buttons">
+        <button class="cyber-btn primary" data-action="start-levels">▶&nbsp;&nbsp;INICIAR SISTEMA</button>
+        <button class="cyber-btn" data-action="open-tutorial">?&nbsp;&nbsp;DESENCRIPTAR TUTORIAL</button>
+      </div>
+      <p class="footer-credits">[ ACCÉS RESTRINGIT — OPERADORS AUTORITZATS · 20 SERVIDORS ]</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PANTALLA 2 — TUTORIAL
+       ========================================================= -->
+  <section id="screen-tutorial" class="screen">
+    <div class="card-frame">
+      <h2 class="neon-title small">
+        <span class="cyan">DESENCRIPTANT</span> <span class="magenta">PROTOCOL</span>
+      </h2>
+      <ol class="tutorial-list">
+        <li><span class="step">01</span><div>Els <strong class="cyan">virus</strong> (notes) s'apropen per l'autopista de dades (el pentagrama).</div></li>
+        <li><span class="step">02</span><div><strong class="magenta">Identifica</strong> la seva posició a les línies o espais.</div></li>
+        <li><span class="step">03</span><div>Prem el <strong class="cyan">botó correcte</strong> per disparar i destruir-lo abans que toqui el mur làser.</div></li>
+        <li><span class="step">04</span><div>Pots usar el ratolí o el teclat físic:
+          <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd>
+        </div></li>
+        <li><span class="step">05</span><div>Si un virus toca el firewall, perdràs un escut. Tres impactes i el sistema cau.</div></li>
+      </ol>
+      <div class="bottom-bar centered">
+        <button class="cyber-btn primary" data-action="back-landing-from-tutorial">Entès, connectar!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PANTALLA 3 — SELECTOR DE NIVELLS
+       ========================================================= -->
+  <section id="screen-levels" class="screen">
+    <div class="card-frame wide">
+      <h2 class="neon-title small">
+        <span class="cyan">SELECCIÓ</span> <span class="magenta">DE SERVIDOR</span>
+      </h2>
+      <p class="subtitle">// Tria un nivell d'amenaça //</p>
+      <div id="level-grid" class="level-grid"></div>
+      <div class="bottom-bar">
+        <button class="cyber-btn small" data-action="back-landing">◀ TORNAR</button>
+        <button class="cyber-btn small danger" data-action="reset-progress">🗑 RESET PROGRÉS</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PANTALLA 4 — JOC
+       ========================================================= -->
+  <section id="screen-game" class="screen">
+    <header class="hud">
+      <div class="hud-block">
+        <span class="hud-label">NIVELL</span>
+        <span class="hud-value cyan" id="hud-level">01</span>
+      </div>
+      <div class="hud-block center">
+        <span class="hud-label">INTEGRITAT FIREWALL</span>
+        <span class="hud-value lives" id="hud-lives">🛡️ 🛡️ 🛡️</span>
+      </div>
+      <div class="hud-block right">
+        <span class="hud-label">VIRUS DESTRUÏTS</span>
+        <span class="hud-value magenta" id="hud-score">0 / 20</span>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="960" height="340"></canvas>
+      <div class="overlay" id="game-overlay"></div>
+    </div>
+
+    <div class="keyboard">
+      <button class="key-btn" data-note="DO" data-key="A"><span class="note">DO</span><span class="key">A</span></button>
+      <button class="key-btn" data-note="RE" data-key="S"><span class="note">RE</span><span class="key">S</span></button>
+      <button class="key-btn" data-note="MI" data-key="D"><span class="note">MI</span><span class="key">D</span></button>
+      <button class="key-btn" data-note="FA" data-key="F"><span class="note">FA</span><span class="key">F</span></button>
+      <button class="key-btn" data-note="SOL" data-key="G"><span class="note">SOL</span><span class="key">G</span></button>
+      <button class="key-btn" data-note="LA" data-key="H"><span class="note">LA</span><span class="key">H</span></button>
+      <button class="key-btn" data-note="SI" data-key="J"><span class="note">SI</span><span class="key">J</span></button>
+    </div>
+
+    <div class="bottom-bar">
+      <button class="cyber-btn small" data-action="back-levels">◀ ABANDONAR</button>
+      <button class="cyber-btn small" data-action="pause" id="btn-pause">⏸ PAUSA</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODAL GENERIC
+       ========================================================= -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="modal-title" class="neon-title small"></h3>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <button class="cyber-btn small" id="modal-secondary"></button>
+        <button class="cyber-btn primary small" id="modal-primary"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
